@@ -107,7 +107,7 @@ app.post('/api/image', async (req, res) => {
     const englishPrompt = await translateToEnglish(prompt.trim());
 
     const callModel = () =>
-      fetch(`https://api-inference.huggingface.co/models/${HF_IMAGE_MODEL}`, {
+      fetch(`https://router.huggingface.co/hf-inference/models/${HF_IMAGE_MODEL}`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${HF_TOKEN}`,
